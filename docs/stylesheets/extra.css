@@ -41,7 +41,7 @@
   --md-default-bg-color: var(--theme-dark-base);
 
   --md-body-bg-color: var(--theme-dark-mantle);
-  --md-header-bg-color: rgba(26, 26, 26, 0.8);
+  --md-header-bg-color: var(--md-default-bg-color--light);
 
   --md-code-fg-color: #adbac7;
   --md-code-bg-color: var(--theme-dark-crust);
