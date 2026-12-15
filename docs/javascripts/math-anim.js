@@ -820,6 +820,139 @@
     });
   }
 
+  /* =========================================================
+   * 动画 11：四类间断点一览（可去 / 跳跃 / 无穷 / 振荡）
+   * ========================================================= */
+  function demoDisc(host) {
+    mountDemo(host, 320, function (m) {
+      var tPhase = 0;
+
+      function makePanel(rx, ry, rw, rh, xr, yr) {
+        var pad = { l: 8, r: 8, t: 22, b: 8 };
+        var sx = (rw - pad.l - pad.r) / (xr[1] - xr[0]);
+        var sy = (rh - pad.t - pad.b) / (yr[1] - yr[0]);
+        return {
+          X: function (v) { return rx + pad.l + (v - xr[0]) * sx; },
+          Y: function (v) { return ry + rh - pad.b - (v - yr[0]) * sy; },
+          frame: function (ctx, th, title, sub) {
+            ctx.strokeStyle = th.grid; ctx.lineWidth = 1;
+            ctx.strokeRect(rx + 1, ry + 1, rw - 2, rh - 2);
+            ctx.strokeStyle = th.axis;
+            ctx.beginPath();
+            if (yr[0] < 0 && yr[1] > 0) {
+              ctx.moveTo(this.X(xr[0]), this.Y(0)); ctx.lineTo(this.X(xr[1]), this.Y(0));
+            }
+            if (xr[0] < 0 && xr[1] > 0) {
+              ctx.moveTo(this.X(0), this.Y(yr[0])); ctx.lineTo(this.X(0), this.Y(yr[1]));
+            }
+            ctx.stroke();
+            ctx.fillStyle = th.fg; ctx.font = font(12);
+            ctx.textAlign = "left"; ctx.textBaseline = "top";
+            ctx.fillText(title, rx + pad.l, ry + 4);
+            if (sub) {
+              ctx.fillStyle = th.axis; ctx.font = font(11);
+              ctx.textAlign = "right";
+              ctx.fillText(sub, rx + rw - pad.l, ry + 4);
+            }
+          },
+          curve: function (ctx, th, f, xa, xb, color, w) {
+            ctx.strokeStyle = color || th.curve; ctx.lineWidth = w || 1.8;
+            ctx.beginPath();
+            var n = 110, first = true;
+            for (var i = 0; i <= n; i++) {
+              var xv = xa + (xb - xa) * i / n;
+              var yv = f(xv);
+              if (!isFinite(yv)) { first = true; continue; }
+              var py = this.Y(yv);
+              if (py < ry + 3 || py > ry + rh - 3) { first = true; continue; }
+              if (first) { ctx.moveTo(this.X(xv), py); first = false; }
+              else ctx.lineTo(this.X(xv), py);
+            }
+            ctx.stroke();
+          }
+        };
+      }
+
+      function ring(ctx, x, y, r, color, w) {
+        ctx.strokeStyle = color; ctx.lineWidth = w || 1.8;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+      }
+      function dashLine(ctx, x1, y1, x2, y2, color) {
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = color; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.restore();
+      }
+
+      m.draw = function () {
+        var th = theme(), ctx = m.ctx;
+        ctx.clearRect(0, 0, m.W, m.H);
+        var pw = (m.W - 18) / 2, ph = (m.H - 12) / 2;
+
+        /* ① 可去：y=(x²−1)/(x−1) 即 y=x+1，x=1 处挖洞（洞在脉冲呼吸） */
+        var p1 = makePanel(6, 6, pw, ph, [-2, 3], [0.2, 3.3]);
+        p1.frame(ctx, th, "① 可去间断点", "y=(x²−1)/(x−1)");
+        p1.curve(ctx, th, function (x) { return x + 1; }, -2, 3);
+        var hx = p1.X(1), hy = p1.Y(2);
+        ring(ctx, hx, hy, 4.5, th.accent, 2);
+        var pulse = (Math.sin(tPhase * 2.2) + 1) / 2;
+        ctx.globalAlpha = pulse * 0.9;
+        dot(ctx, hx, hy, 4, th.accent);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = th.axis; ctx.font = font(11);
+        ctx.textAlign = "left"; ctx.textBaseline = "top";
+        ctx.fillText("补 f(1)=2 → 连续", p1.X(-1.6), p1.Y(3.0));
+
+        /* ② 跳跃：取整函数 [x] 在整数处断开 */
+        var p2 = makePanel(12 + pw, 6, pw, ph, [-2.3, 3.3], [-0.6, 3.6]);
+        p2.frame(ctx, th, "② 跳跃间断点", "f(x)=[x]");
+        var k;
+        for (k = -2; k <= 2; k++) {
+          ctx.strokeStyle = th.curve; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(p2.X(k), p2.Y(k));
+          ctx.lineTo(p2.X(k + 1), p2.Y(k));
+          ctx.stroke();
+          dot(ctx, p2.X(k), p2.Y(k), 3, th.curve);
+          ring(ctx, p2.X(k + 1), p2.Y(k), 3, th.curve, 1.4);
+        }
+        dashLine(ctx, p2.X(1), p2.Y(1), p2.X(1), p2.Y(2), th.alt);
+        ctx.fillStyle = th.alt; ctx.font = font(11);
+        ctx.textAlign = "left"; ctx.textBaseline = "top";
+        ctx.fillText("跳跃!", p2.X(1) + 5, p2.Y(2) - 4);
+
+        /* ③ 无穷：1/x 在 x=0 处两支奔向无穷 */
+        var p3 = makePanel(6, 12 + ph, pw, ph, [-2, 2], [-6, 6]);
+        p3.frame(ctx, th, "③ 无穷间断点", "f(x)=1/x");
+        dashLine(ctx, p3.X(0), p3.Y(-6), p3.X(0), p3.Y(6), th.alt);
+        p3.curve(ctx, th, function (x) { return 1 / x; }, -2, -0.22);
+        p3.curve(ctx, th, function (x) { return 1 / x; }, 0.22, 2);
+
+        /* ④ 振荡：sin(1/x) 在 x→0⁺ 越震越快（小球沿线滑向 0） */
+        var p4 = makePanel(12 + pw, 12 + ph, pw, ph, [0, 1.25], [-1.7, 1.7]);
+        p4.frame(ctx, th, "④ 振荡间断点", "f(x)=sin(1/x)");
+        dashLine(ctx, p4.X(0), p4.Y(1), p4.X(1.25), p4.Y(1), th.ghost);
+        dashLine(ctx, p4.X(0), p4.Y(-1), p4.X(1.25), p4.Y(-1), th.ghost);
+        p4.curve(ctx, th, function (x) { return Math.sin(1 / x); }, 0.018, 1.25);
+        var runner = 1.25 * Math.exp(-0.55 * tPhase);
+        if (runner < 0.02) runner = 0.02;
+        dot(ctx, p4.X(runner), p4.Y(Math.sin(1 / runner)), 4, th.accent);
+      };
+
+      if (!REDUCED) {
+        animate(m, function (dt) {
+          tPhase += dt / 1000;
+          if (tPhase > 8) tPhase = 0;
+          m.draw();
+        });
+      } else {
+        tPhase = 1.2;
+        m.draw();
+      }
+    });
+  }
+
   /* ---------------- 注册与初始化 ---------------- */
   var DEMOS = {
     "limit-circle": demoLimitCircle,
@@ -831,7 +964,8 @@
     "dice": demoDice,
     "binormal": demoBinormal,
     "montecarlo": demoMontecarlo,
-    "clt": demoCLT
+    "clt": demoCLT,
+    "disc": demoDisc
   };
 
   function initAll() {
