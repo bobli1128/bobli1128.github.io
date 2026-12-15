@@ -1,6 +1,6 @@
 site_name: Bobli 信奥课堂
 site_url: https://bobli1128.github.io/
-site_description: 写给四年级到初三同学的 C++ 信息学奥赛教程，覆盖 CSP-J（入门级）与 CSP-S（提高级）
+site_description: 写给四年级到初三同学的 C++ 信息学奥赛教程，覆盖 CSP-J（入门级）与 CSP-S（提高级）；另有独立数学课堂：高等数学、线性代数、概率论与数理统计，知识点配交互动画
 repo_url: https://github.com/bobli1128/bobli1128.github.io
 edit_uri: edit/master/docs/
 
@@ -56,12 +56,14 @@ markdown_extensions:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/math-anim.css
 
 # mathjax.js 必须列在 MathJax CDN 脚本之前（先写入 window.MathJax 配置）
 # katex.js 是另一套公式渲染备选方案（KaTeX），与 MathJax 二选一，当前未启用
 extra_javascript:
   - javascripts/mathjax.js
   - https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js
+  - javascripts/math-anim.js
   - javascripts/starfield.js
   - javascripts/starfield-init.js
 
@@ -157,6 +159,28 @@ nav:
           - 扩展欧几里得与逆元: adv-math/exgcd-inv.md
           - 组合数学进阶: adv-math/comb-app.md
           - 博弈论入门: adv-math/game.md
+  - 数学课堂:
+      - 高等数学:
+          - calc/index.md
+          - 极限与连续: calc/limits.md
+          - 导数与微分: calc/derivatives.md
+          - 导数的应用：单调、极值与洛必达: calc/derivative-apps.md
+          - 不定积分与定积分: calc/integrals.md
+          - 级数与泰勒展开: calc/taylor.md
+      - 线性代数:
+          - linalg/index.md
+          - 向量与矩阵：从方程组说起: linalg/vectors-matrices.md
+          - 行列式与秩: linalg/determinant-rank.md
+          - 逆矩阵与方程组求解: linalg/inverse-solve.md
+          - 线性变换与向量空间: linalg/linear-transform.md
+          - 特征值与特征向量: linalg/eigen.md
+      - 概率论与数理统计:
+          - prob/index.md
+          - 随机事件与概率: prob/events.md
+          - 条件概率与贝叶斯公式: prob/bayes.md
+          - 随机变量与常见分布: prob/distributions.md
+          - 期望、方差与大数定律: prob/expectation-lln.md
+          - 统计推断入门: prob/inference.md
   - 备赛指南:
       - contest/index.md
   - 关于本站:

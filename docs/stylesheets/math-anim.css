@@ -1,0 +1,113 @@
+/* =========================================================
+   math-anim.css — 「数学课堂」动画组件样式
+   配合 javascripts/math-anim.js 使用，配色随站点明暗模式切换
+   ========================================================= */
+
+.anim {
+  margin: 1.4em 0;
+}
+
+.anim-box {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 12px 12px 8px;
+  background-color: var(--md-code-bg-color);
+}
+
+[data-md-color-scheme="slate"] .anim-box {
+  border-color: rgba(173, 186, 199, 0.14);
+}
+
+.anim-canvas canvas {
+  display: block;
+  width: 100%;
+}
+
+.anim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--md-default-fg-color);
+}
+
+.anim-btn {
+  border: 1px solid var(--md-typeset-a-color);
+  border-radius: 999px;
+  padding: 1px 12px;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--md-typeset-a-color);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.anim-btn:hover {
+  background-color: rgba(82, 187, 177, 0.14);
+}
+
+.anim-bar label {
+  white-space: nowrap;
+}
+
+.anim-bar input[type="range"] {
+  width: 170px;
+  accent-color: var(--md-typeset-a-color);
+  vertical-align: middle;
+}
+
+.anim-readout {
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+.anim-caption {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- CSS 逐步动画（高斯消元、贝叶斯树状图等） ---------- */
+
+.anim-steps .step {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: anim-step-in 0.7s ease forwards;
+  animation-delay: calc(var(--i, 0) * 1.3s + 0.2s);
+}
+
+.anim-steps .step > .hl {
+  color: var(--md-typeset-a-color);
+  font-weight: 700;
+}
+
+.anim-steps .step .dim {
+  color: var(--md-default-fg-color--light);
+}
+
+@keyframes anim-step-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-mono {
+  font-family: var(--md-code-font, "SFMono-Regular", Consolas, monospace);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-steps .step {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
