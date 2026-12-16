@@ -162,25 +162,51 @@ nav:
   - 数学课堂:
       - 高等数学:
           - calc/index.md
-          - 极限与连续: calc/limits.md
-          - 导数与微分: calc/derivatives.md
-          - 导数的应用：单调、极值与洛必达: calc/derivative-apps.md
-          - 不定积分与定积分: calc/integrals.md
-          - 级数与泰勒展开: calc/taylor.md
+          - 第 1 章 · 函数、极限、连续:
+              - calc/ch01/index.md
+              - 极限与连续: calc/ch01/limits.md
+          - 第 2 章 · 一元函数微分学:
+              - calc/ch02/index.md
+              - 导数与微分: calc/ch02/derivatives.md
+              - 导数的应用：单调、极值与洛必达: calc/ch02/derivative-apps.md
+          - 第 3 章 · 一元函数积分学:
+              - calc/ch03/index.md
+              - 不定积分与定积分: calc/ch03/integrals.md
+          - 第 7 章 · 无穷级数:
+              - calc/ch07/index.md
+              - 级数与泰勒展开: calc/ch07/taylor.md
       - 线性代数:
           - linalg/index.md
-          - 向量与矩阵：从方程组说起: linalg/vectors-matrices.md
-          - 行列式与秩: linalg/determinant-rank.md
-          - 逆矩阵与方程组求解: linalg/inverse-solve.md
-          - 线性变换与向量空间: linalg/linear-transform.md
-          - 特征值与特征向量: linalg/eigen.md
+          - 第 1 章 · 行列式:
+              - linalg/ch01/index.md
+              - 行列式与秩: linalg/ch01/determinant-rank.md
+          - 第 2 章 · 矩阵:
+              - linalg/ch02/index.md
+              - 向量与矩阵：从方程组说起: linalg/ch02/vectors-matrices.md
+          - 第 3 章 · 向量:
+              - linalg/ch03/index.md
+              - 线性变换与向量空间: linalg/ch03/linear-transform.md
+          - 第 4 章 · 线性方程组:
+              - linalg/ch04/index.md
+              - 逆矩阵与方程组求解: linalg/ch04/inverse-solve.md
+          - 第 5 章 · 矩阵的相似化简:
+              - linalg/ch05/index.md
+              - 特征值与特征向量: linalg/ch05/eigen.md
       - 概率论与数理统计:
           - prob/index.md
-          - 随机事件与概率: prob/events.md
-          - 条件概率与贝叶斯公式: prob/bayes.md
-          - 随机变量与常见分布: prob/distributions.md
-          - 期望、方差与大数定律: prob/expectation-lln.md
-          - 统计推断入门: prob/inference.md
+          - 第 1 章 · 概率论的基本概念:
+              - prob/ch01/index.md
+              - 随机事件与概率: prob/ch01/events.md
+              - 条件概率与贝叶斯公式: prob/ch01/bayes.md
+          - 第 2 章 · 随机变量及其分布:
+              - prob/ch02/index.md
+              - 随机变量与常见分布: prob/ch02/distributions.md
+          - 第 4 章 · 随机变量的数字特征:
+              - prob/ch04/index.md
+              - 期望、方差与大数定律: prob/ch04/expectation-lln.md
+          - 第 7 章 · 参数估计:
+              - prob/ch07/index.md
+              - 统计推断入门: prob/ch07/inference.md
   - 备赛指南:
       - contest/index.md
   - 关于本站:
