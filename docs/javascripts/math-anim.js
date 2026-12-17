@@ -953,6 +953,114 @@
     });
   }
 
+  /* =========================================================
+   * 动画 12：二次曲面（3D 线框，可切换类型 + 自动旋转）
+   * ========================================================= */
+  function demoSurface3d(host) {
+    mountDemo(host, 320, function (m) {
+      var yaw = 0.7, pitch = 0.45;
+      var preset = "ellipsoid";
+      var NAMES = {
+        ellipsoid: { label: "椭球面", eq: "x²/4 + y²/4 + z² = 1" },
+        paraboloid: { label: "旋转抛物面", eq: "z = (x² + y²) / 2" },
+        hyperboloid: { label: "单叶双曲面", eq: "x² + y² − z²/4 = 1" }
+      };
+      var btns = {};
+      function setPreset(name) {
+        preset = name;
+        for (var k in btns) btns[k].style.fontWeight = k === name ? "700" : "400";
+        m.draw();
+      }
+      btns.ellipsoid = btn(m.bar, "椭球面", function () { setPreset("ellipsoid"); });
+      btns.paraboloid = btn(m.bar, "抛物面", function () { setPreset("paraboloid"); });
+      btns.hyperboloid = btn(m.bar, "双曲面", function () { setPreset("hyperboloid"); });
+      btns.ellipsoid.style.fontWeight = "700";
+      var show = readout(m.bar);
+
+      /* 参数方程：u ∈ [0,1] 绕一圈，v ∈ [0,1] 沿轴 */
+      function param(u, v) {
+        var ph = u * Math.PI * 2;
+        if (preset === "ellipsoid") {
+          var th = v * Math.PI;
+          return [2 * Math.sin(th) * Math.cos(ph), 2 * Math.sin(th) * Math.sin(ph), Math.cos(th)];
+        }
+        if (preset === "paraboloid") {
+          var r = v * 2;
+          return [r * Math.cos(ph), r * Math.sin(ph), r * r / 2];
+        }
+        var z = (v - 0.5) * 4;
+        var rr = Math.sqrt(1 + z * z / 4);
+        return [rr * Math.cos(ph), rr * Math.sin(ph), z];
+      }
+
+      function proj(x, y, z) {
+        var c1 = Math.cos(yaw), s1 = Math.sin(yaw);
+        var x1 = x * c1 - y * s1, y1 = x * s1 + y * c1;
+        var c2 = Math.cos(pitch), s2 = Math.sin(pitch);
+        var y2 = y1 * c2 - z * s2, z2 = y1 * s2 + z * c2;
+        var s = Math.min(m.W, m.H) / 6.4;
+        return [m.W / 2 + x1 * s, m.H / 2 - z2 * s, y2];
+      }
+
+      function polylines() {
+        var lines = [], N1 = 20, N2 = 12, i, j, arr;
+        for (j = 0; j <= N2; j++) {
+          arr = [];
+          for (i = 0; i <= N1; i++) arr.push(proj.apply(null, param(i / N1, j / N2)));
+          lines.push(arr);
+        }
+        for (i = 0; i <= N1; i += 2) {
+          arr = [];
+          for (j = 0; j <= N2; j++) arr.push(proj.apply(null, param(i / N1, j / N2)));
+          lines.push(arr);
+        }
+        return lines;
+      }
+
+      function draw() {
+        var t = theme(), ctx = m.ctx;
+        ctx.clearRect(0, 0, m.W, m.H);
+        var lines = polylines();
+        lines.sort(function (A, B) {
+          var da = 0, db = 0, i;
+          for (i = 0; i < A.length; i++) da += A[i][2];
+          for (i = 0; i < B.length; i++) db += B[i][2];
+          return db / B.length - da / A.length;
+        });
+        ctx.lineWidth = 1.1;
+        for (var L = 0; L < lines.length; L++) {
+          var arr = lines[L], depth = 0, i;
+          for (i = 0; i < arr.length; i++) depth += arr[i][2];
+          depth /= arr.length;
+          ctx.globalAlpha = 0.3 + 0.55 * Math.max(0, Math.min(1, (4 - depth) / 8));
+          ctx.strokeStyle = t.curve;
+          ctx.beginPath();
+          ctx.moveTo(arr[0][0], arr[0][1]);
+          for (i = 1; i < arr.length; i++) ctx.lineTo(arr[i][0], arr[i][1]);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        var o = proj(0, 0, 0), ax = proj(3.2, 0, 0), ay = proj(0, 3.2, 0), az = proj(0, 0, 2.8);
+        drawArrow(ctx, o[0], o[1], ax[0], ax[1], t.ghost, 1.2);
+        drawArrow(ctx, o[0], o[1], ay[0], ay[1], t.ghost, 1.2);
+        drawArrow(ctx, o[0], o[1], az[0], az[1], t.ghost, 1.2);
+        ctx.fillStyle = t.axis; ctx.font = font(11);
+        ctx.fillText("x", ax[0] + 4, ax[1]);
+        ctx.fillText("y", ay[0], ay[1] + 12);
+        ctx.fillText("z", az[0], az[1] - 6);
+        var nm = NAMES[preset];
+        show(nm.label + "：" + nm.eq);
+      }
+
+      if (!REDUCED) {
+        animate(m, function (dt) {
+          yaw += dt * 0.00055;
+          draw();
+        });
+      } else { draw(); }
+    });
+  }
+
   /* ---------------- 注册与初始化 ---------------- */
   var DEMOS = {
     "limit-circle": demoLimitCircle,
@@ -965,7 +1073,8 @@
     "binormal": demoBinormal,
     "montecarlo": demoMontecarlo,
     "clt": demoCLT,
-    "disc": demoDisc
+    "disc": demoDisc,
+    "surface3d": demoSurface3d
   };
 
   function initAll() {

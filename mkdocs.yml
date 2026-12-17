@@ -172,6 +172,10 @@ nav:
           - 第 3 章 · 一元函数积分学:
               - calc/ch03/index.md
               - 不定积分与定积分: calc/ch03/integrals.md
+          - 第 4 章 · 向量代数和空间解析几何:
+              - calc/ch04/index.md
+              - 向量运算：点积、叉积与混合积: calc/ch04/vectors-3d.md
+              - 平面、直线与曲面: calc/ch04/plane-line-surface.md
           - 第 7 章 · 无穷级数:
               - calc/ch07/index.md
               - 级数与泰勒展开: calc/ch07/taylor.md
