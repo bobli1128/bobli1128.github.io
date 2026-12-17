@@ -192,6 +192,10 @@ nav:
           - 第 5 章 · 矩阵的相似化简:
               - linalg/ch05/index.md
               - 特征值与特征向量: linalg/ch05/eigen.md
+          - 第 6 章 · 二次型:
+              - linalg/ch06/index.md
+              - 二次型与标准形: linalg/ch06/quadratic.md
+              - 正定矩阵: linalg/ch06/positive-definite.md
       - 概率论与数理统计:
           - prob/index.md
           - 第 1 章 · 概率论的基本概念:
@@ -204,6 +208,9 @@ nav:
           - 第 4 章 · 随机变量的数字特征:
               - prob/ch04/index.md
               - 期望、方差与大数定律: prob/ch04/expectation-lln.md
+          - 第 5 章 · 大数定律和中心极限定理:
+              - prob/ch05/index.md
+              - 大数定律与中心极限定理: prob/ch05/lln-clt.md
           - 第 7 章 · 参数估计:
               - prob/ch07/index.md
               - 统计推断入门: prob/ch07/inference.md
