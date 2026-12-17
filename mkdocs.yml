@@ -205,15 +205,24 @@ nav:
           - 第 2 章 · 随机变量及其分布:
               - prob/ch02/index.md
               - 随机变量与常见分布: prob/ch02/distributions.md
+          - 第 3 章 · 多维随机变量及其分布:
+              - prob/ch03/index.md
+              - 多维随机变量及其分布: prob/ch03/multivariate.md
           - 第 4 章 · 随机变量的数字特征:
               - prob/ch04/index.md
               - 期望、方差与大数定律: prob/ch04/expectation-lln.md
           - 第 5 章 · 大数定律和中心极限定理:
               - prob/ch05/index.md
               - 大数定律与中心极限定理: prob/ch05/lln-clt.md
+          - 第 6 章 · 样本及抽样分布:
+              - prob/ch06/index.md
+              - 样本及抽样分布: prob/ch06/sampling.md
           - 第 7 章 · 参数估计:
               - prob/ch07/index.md
               - 统计推断入门: prob/ch07/inference.md
+          - 第 8 章 · 假设检验:
+              - prob/ch08/index.md
+              - 假设检验: prob/ch08/hypothesis-testing.md
   - 备赛指南:
       - contest/index.md
   - 关于本站:
